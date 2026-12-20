@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ settings.site_name }} - About{% endblock %}
+{% block content %}
+<h1>About {{ settings.site_name }}</h1>
+<p>{{ settings.site_name }} is a self-hosted search interface with a classic early-2000s-inspired design.</p>
+<p>It uses a local SearXNG service to request results from configured search engines. {{ settings.site_name }} does not maintain a complete independent copy of the Internet.</p>
+<table class="about-table" cellpadding="5" cellspacing="0" border="1">
+  <tr><th>Component</th><th>Purpose</th></tr>
+  <tr><td>Python + Flask</td><td>Website and request handling</td></tr>
+  <tr><td>SearXNG</td><td>Search aggregation and SafeSearch forwarding</td></tr>
+  <tr><td>SQLite</td><td>Short-term search result cache</td></tr>
+  <tr><td>HTML 4.01 + CSS</td><td>Classic, JavaScript-free interface</td></tr>
+</table>
+<p>Search results and availability depend on the external engines enabled in your SearXNG configuration.</p>
+{% endblock %}

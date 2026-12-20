@@ -1,0 +1,28 @@
+use_default_settings: true
+
+general:
+  debug: false
+  instance_name: "KasaneSearch Search Backend"
+
+search:
+  safe_search: 1
+  formats:
+    - html
+    - json
+
+server:
+  # The Docker environment variable SEARXNG_SECRET overrides this value.
+  secret_key: "change-this-secret-through-the-compose-environment"
+  limiter: false
+  # Leave image URLs direct so browsers contact the original image host.
+  image_proxy: false
+  bind_address: "0.0.0.0"
+
+# Enable a second general-web provider. The stock SearXNG configuration
+# ships the Bing WEB engine disabled, even though Bing Images and Bing Videos
+# may be active. This provides another no-API-key option alongside DuckDuckGo.
+engines:
+  - name: bing
+    disabled: false
+  - name: duckduckgo
+    disabled: false

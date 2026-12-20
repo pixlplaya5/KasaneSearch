@@ -1,0 +1,29 @@
+<form method="get" action="{{ url_for('dispatch_search') }}" class="search-form">
+  <div class="search-line">
+    <input class="query-box" type="text" name="q" value="{{ raw_query|default('') }}" maxlength="300" size="48" title="Search terms" />
+    <input type="submit" value="Search" class="search-button" />
+  </div>
+  <div class="search-options">
+    <label for="category">Search:</label>
+    <select name="category" id="category">
+      <option value="web" {% if category == 'web' %}selected{% endif %}>Web</option>
+      <option value="images" {% if category == 'images' %}selected{% endif %}>Images</option>
+      <option value="videos" {% if category == 'videos' %}selected{% endif %}>Videos</option>
+      <option value="audio" {% if category == 'audio' %}selected{% endif %}>Audio / Music</option>
+    </select>
+    <label for="safesearch">SafeSearch:</label>
+    <select name="safesearch" id="safesearch">
+      <option value="off" {% if safesearch == 'off' %}selected{% endif %}>Off</option>
+      <option value="moderate" {% if safesearch == 'moderate' or not safesearch %}selected{% endif %}>Moderate</option>
+      <option value="strict" {% if safesearch == 'strict' %}selected{% endif %}>Strict</option>
+    </select>
+    <label for="date_range">Image date:</label>
+    <select name="date_range" id="date_range">
+      <option value="" {% if not date_range %}selected{% endif %}>Any time</option>
+      <option value="day" {% if date_range == 'day' %}selected{% endif %}>Past 24 hours</option>
+      <option value="month" {% if date_range == 'month' %}selected{% endif %}>Past month</option>
+      <option value="year" {% if date_range == 'year' %}selected{% endif %}>Past year</option>
+    </select>
+  </div>
+  <div class="syntax-help">Tip: use <strong>&quot;exact phrase&quot; (your search terms)</strong> to put a quoted phrase first. Image date applies to Image Search only.</div>
+</form>

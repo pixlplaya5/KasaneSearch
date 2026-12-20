@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ settings.site_name }} - Settings{% endblock %}
+{% block content %}
+<h1>Search Preferences</h1>
+{% if saved %}<div class="success-box">Your preferences have been saved.</div>{% endif %}
+{% if local_access %}
+  <form method="post" action="{{ url_for('settings_page') }}" class="settings-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+    <table cellpadding="5" cellspacing="0" border="1" class="settings-table">
+      <tr><th colspan="2">Display and search settings</th></tr>
+      <tr><td><label for="site_name">Site name</label></td><td><input id="site_name" name="site_name" type="text" size="35" maxlength="40" value="{{ settings.site_name }}" /></td></tr>
+      <tr><td><label for="tagline">Tagline</label></td><td><input id="tagline" name="tagline" type="text" size="45" maxlength="100" value="{{ settings.tagline }}" /></td></tr>
+      <tr><td><label for="default_prefix">Default quoted prefix</label></td><td><input id="default_prefix" name="default_prefix" type="text" size="35" maxlength="120" value="{{ settings.default_prefix }}" /><br /><span class="small-help">Optional. Added as an exact quoted phrase when a query does not start with its own quoted phrase.</span></td></tr>
+      <tr><td><label for="default_safesearch">Default SafeSearch</label></td><td><select id="default_safesearch" name="default_safesearch"><option value="off" {% if settings.default_safesearch == 'off' %}selected{% endif %}>Off</option><option value="moderate" {% if settings.default_safesearch == 'moderate' %}selected{% endif %}>Moderate</option><option value="strict" {% if settings.default_safesearch == 'strict' %}selected{% endif %}>Strict</option></select></td></tr>
+      <tr><td><label for="results_per_page">Results per page</label></td><td><select id="results_per_page" name="results_per_page"><option value="10" {% if settings.results_per_page == 10 %}selected{% endif %}>10</option><option value="20" {% if settings.results_per_page == 20 %}selected{% endif %}>20</option><option value="30" {% if settings.results_per_page == 30 %}selected{% endif %}>30</option><option value="50" {% if settings.results_per_page == 50 %}selected{% endif %}>50</option></select></td></tr>
+      <tr><td>Show result provider</td><td><input type="checkbox" name="show_result_engine" value="1" {% if settings.show_result_engine %}checked="checked"{% endif %} /> Show engine name</td></tr>
+    </table>
+    <p><input type="submit" value="Save Preferences" class="search-button" /></p>
+  </form>
+{% else %}
+  <div class="error-box">For safety, preference editing is available only from the computer running {{ settings.site_name }}. You can still edit <code>settings.json</code> directly.</div>
+{% endif %}
+<p class="fine-print">Provider address, network settings, and cache location are configured through environment variables rather than this public-facing page.</p>
+{% endblock %}

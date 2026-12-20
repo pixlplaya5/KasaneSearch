@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ settings.site_name }} - Search{% endblock %}
+{% block content %}
+<div class="home-search">
+  <h1>Search the Internet</h1>
+  <p class="intro">Find websites, pictures, videos, and audio from one place.</p>
+  {% include "_search_form.html" %}
+  <div class="home-note">
+    <strong>Welcome!</strong> Enter a few words, select a result type, and press Search.
+    <br />Example: <code>&quot;cantaloupe&quot; fruit</code>
+  </div>
+  <div class="feature-table-wrap">
+    <table class="feature-table" cellpadding="5" cellspacing="0" border="1">
+      <tr><th colspan="2">Search departments</th></tr>
+      <tr><td class="feature-name"><a href="{{ url_for('web_results', q='') }}">Web Search</a></td><td>Find pages, guides, forums, and websites.</td></tr>
+      <tr><td class="feature-name"><a href="{{ url_for('image_results', q='') }}">Image Search</a></td><td>Find photographs, artwork, and illustrations.</td></tr>
+      <tr><td class="feature-name"><a href="{{ url_for('video_results', q='') }}">Video Search</a></td><td>Find video pages and watch links.</td></tr>
+      <tr><td class="feature-name"><a href="{{ url_for('audio_results', q='') }}">Audio Search</a></td><td>Find music, audio, streams, and recordings.</td></tr>
+    </table>
+  </div>
+  <p class="fine-print">Search results are retrieved through your configured local SearXNG instance. No paid API key is required by this project.</p>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+  "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>{% block title %}{{ settings.site_name }}{% endblock %}</title>
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='classic.css') }}">
+  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+</head>
+<body>
+  <div class="page-frame">
+    <div class="top-bar">
+      <span class="brand-small">{{ settings.site_name }}</span>
+      <span class="top-links"><a href="{{ url_for('home') }}">Home</a> | <a href="{{ url_for('settings_page') }}">Settings</a> | <a href="{{ url_for('about') }}">About</a></span>
+    </div>
+    <div class="masthead">
+      <div class="logo"><a href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='logo.png') }}" alt="{{ settings.site_name }}"></a></div>
+      <div class="tagline">{{ settings.tagline }}</div>
+    </div>
+    <div class="main-nav">
+      <a href="{{ url_for('web_results', q=raw_query|default('')) }}">Web</a>
+      <a href="{{ url_for('image_results', q=raw_query|default('')) }}">Images</a>
+      <a href="{{ url_for('video_results', q=raw_query|default('')) }}">Videos</a>
+      <a href="{{ url_for('audio_results', q=raw_query|default('')) }}">Audio</a>
+    </div>
+    <div class="content-panel">
+      {% block content %}{% endblock %}
+    </div>
+    <div class="footer">
+      <div>{{ settings.site_name }} &copy; {{ config.get('KASANESEARCH_COPYRIGHT_YEAR', '2026') }} &nbsp;|&nbsp; Powered by Python + SearXNG</div>
+      <div class="footer-small">A personal metasearch portal. Search provider results are supplied by independent services.</div>
+    </div>
+  </div>
+</body>
+</html>

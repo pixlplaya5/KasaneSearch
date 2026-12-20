@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ settings.site_name }} - {{ category|capitalize }} results{% endblock %}
+{% block content %}
+<div class="results-header">
+  <h1>{{ category|capitalize }} Search</h1>
+  {% include "_search_form.html" %}
+</div>
+<div class="result-tabs">
+  <a {% if category == 'web' %}class="selected"{% endif %} href="{{ url_for('web_results', q=raw_query, safesearch=safesearch) }}">Web</a>
+  <a {% if category == 'images' %}class="selected"{% endif %} href="{{ url_for('image_results', q=raw_query, safesearch=safesearch, date_range=date_range or None) }}">Images</a>
+  <a {% if category == 'videos' %}class="selected"{% endif %} href="{{ url_for('video_results', q=raw_query, safesearch=safesearch) }}">Videos</a>
+  <a {% if category == 'audio' %}class="selected"{% endif %} href="{{ url_for('audio_results', q=raw_query, safesearch=safesearch) }}">Audio</a>
+</div>
+<div class="query-summary">
+  <strong>Search:</strong> {{ query }}
+  {% if exact_phrase %}<br /><strong>Exact phrase:</strong> &quot;{{ exact_phrase }}&quot;{% endif %}
+  <br /><strong>SafeSearch:</strong> {{ safesearch|capitalize }}
+  {% if category == 'images' %}<br /><strong>Image date:</strong> {{ date_range_label }}{% endif %}
+  {% if from_cache %}<span class="cache-label">Cached</span>{% endif %}
+</div>
+{% if engine_failures %}
+  <div class="error-box">
+    <strong>Some search engines did not respond</strong>
+    <p>SearXNG contacted the search page, but one or more upstream providers failed:</p>
+    <ul>
+      {% for failure in engine_failures %}
+        <li><strong>{{ failure.name }}</strong>{% if failure.reason %}: {{ failure.reason }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    <p>CAPTCHA, rate-limit, and access-denied messages usually mean the provider is temporarily blocking this server's IP. Check the SearXNG logs and try another enabled engine.</p>
+  </div>
+{% endif %}
+{% if provider_error %}
+  <div class="error-box">
+    <strong>Search provider unavailable</strong><br />{{ provider_error }}
+    <br /><br />Start SearXNG with <code>docker compose up -d</code> from the project folder, then try again.
+  </div>
+{% elif results %}
+  <div class="result-count">Showing {{ results|length }} result(s){% if number_of_results %} (provider estimate: {{ number_of_results }}){% endif %}.</div>
+  {% if category == 'images' and date_range %}
+    <div class="date-filter-note">Date filter requested: {{ date_range_label }}. Results depend on which configured search engines support date filtering.</div>
+  {% endif %}
+  {% for result in results %}
+    <div class="result-item">
+      {% if category in ['images', 'videos'] and result.image %}
+        <div class="result-image"><a href="{{ result.url }}"><img src="{{ result.image }}" alt="Image result" /></a></div>
+      {% endif %}
+      <div class="result-title"><a href="{{ result.url }}">{{ result.title }}</a></div>
+      <div class="result-url">{{ result.url }}</div>
+      {% if result.content %}<div class="result-description">{{ result.content }}</div>{% endif %}
+      {% if result.published %}<div class="result-meta">{{ result.published }}</div>{% endif %}
+      {% if settings.show_result_engine and result.engine %}<div class="result-meta">Source: {{ result.engine }}</div>{% endif %}
+      <div class="clear"></div>
+    </div>
+  {% endfor %}
+  <div class="pagination">
+    {% if previous_url %}<a href="{{ previous_url }}">&lt; Previous</a>{% endif %}
+    {% if next_url %}<a href="{{ next_url }}">Next &gt;</a>{% endif %}
+  </div>
+{% else %}
+  <div class="empty-box">
+    No results were returned. Try different terms or another search category.
+    <br />You can test the SearXNG backend directly at <code>http://127.0.0.1:8080</code> or inspect it with <code>docker compose logs -f searxng</code>.
+  </div>
+{% endif %}
+<div class="bottom-search"><a href="{{ url_for('home') }}">Return to the {{ settings.site_name }} homepage</a></div>
+{% endblock %}
