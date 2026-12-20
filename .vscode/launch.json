@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "KasaneSearch (Flask development server)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/app.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "KASANESEARCH_DEBUG": "1",
+                "KASANESEARCH_HOST": "127.0.0.1",
+                "KASANESEARCH_PORT": "80"
+            }
+        }
+    ]
+}
