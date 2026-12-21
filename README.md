@@ -74,6 +74,20 @@ The Python app and SearXNG are free/open-source software. There are no paid API 
 ## Quick start: Linux
 
 1. Install Python 3.10+, Docker Engine, and the Docker Compose plugin.
+
+   1a. Python
+   ```sh
+   sudo apt update
+   sudo apt upgrade
+   sudo apt install python3-full 
+   ```
+   1b. Docker
+   ```sh
+   curl -sSL https://get.docker.com | sh
+   sudo usermod -aG docker $USER
+   sudo reboot
+   ```
+   
 2. Copy `.env.example` to `.env`, and edit `SEARXNG_SECRET` and `KASANESEARCH_SECRET_KEY` to different long random values.
 3. Start SearXNG:
 
