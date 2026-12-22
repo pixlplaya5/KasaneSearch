@@ -1,6 +1,7 @@
 """Regression tests for public search-category URLs and Flask endpoints."""
 import unittest
 from urllib.parse import parse_qs, urlparse
+from unittest.mock import patch
 
 from app import app
 
@@ -70,6 +71,33 @@ class SearchDispatchRouteTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 302)
         self.assertEqual(urlparse(response.headers["Location"]).path, "/web")
+
+    def test_empty_query_searches_only_the_configured_prefix(self):
+        settings = {
+            "default_prefix": "configured phrase",
+            "default_safesearch": "moderate",
+            "results_per_page": 20,
+            "cache_ttl_seconds": 300,
+            "site_name": "KasaneSearch",
+            "show_result_engine": True,
+        }
+        payload = {"results": [], "number_of_results": 0, "suggestions": []}
+
+        with patch("app.load_settings", return_value=settings), patch(
+            "app.get_cache"
+        ) as get_cache, patch("app.client.search", return_value=payload) as search:
+            get_cache.return_value.get.return_value = None
+            response = self.client.get("/search", follow_redirects=True)
+
+        self.assertEqual(response.status_code, 200)
+        search.assert_called_once_with(
+            '"configured phrase"',
+            "web",
+            safesearch="moderate",
+            page=1,
+            limit=20,
+            date_range="",
+        )
 
 
 if __name__ == "__main__":

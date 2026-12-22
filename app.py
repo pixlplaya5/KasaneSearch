@@ -18,6 +18,7 @@ from config import BASE_DIR, load_settings, save_settings
 from database import SearchCache
 from query_parser import parse_query
 from search_client import DATE_RANGE_LABELS, SAFESEARCH_LEVELS, SearchProviderError, SearxngClient
+from datetime import datetime, timedelta
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("KASANESEARCH_SECRET_KEY") or secrets.token_hex(32)
@@ -32,6 +33,7 @@ REQUEST_TIMEOUT = float(os.environ.get("KASANESEARCH_REQUEST_TIMEOUT", "18"))
 DATABASE_PATH = os.environ.get("KASANESEARCH_DATABASE", str(BASE_DIR / "data" / "kasanesearch.sqlite3"))
 
 client = SearxngClient(SEARXNG_URL, timeout=REQUEST_TIMEOUT)
+upSince = datetime.now()
 
 # Flask endpoint names differ from the public category slugs. Keep the
 # mapping in one place so dispatch and pagination use registered routes.
@@ -83,8 +85,6 @@ def dispatch_search():
     date_range = request.args.get("date_range", "")
     if date_range not in DATE_RANGE_LABELS:
         date_range = ""
-    if not query:
-        return redirect(url_for("home"))
     return redirect(url_for(
         CATEGORY_ENDPOINTS[category],
         q=query,
@@ -96,8 +96,6 @@ def dispatch_search():
 def render_search(category: str):
     settings = load_settings()
     raw_query = (request.args.get("q") or "").strip()
-    if not raw_query:
-        return redirect(url_for("home"))
     if len(raw_query) > 300:
         raw_query = raw_query[:300]
 
@@ -115,6 +113,8 @@ def render_search(category: str):
         page = 1
 
     parsed = parse_query(raw_query, settings["default_prefix"])
+    if not parsed.search_query:
+        return redirect(url_for("home"))
     cache = get_cache()
     key = client.cache_key(parsed.search_query, category, safesearch, page, date_range)
     cached = cache.get(key)
@@ -232,7 +232,7 @@ def about():
 
 @app.route("/health")
 def health():
-    return {"status": "ok", "application": "KasaneSearch"}
+    return {"status": "ok", "application": "KasaneSearch", "upSince": upSince}
 
 
 if __name__ == "__main__":
