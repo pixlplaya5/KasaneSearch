@@ -1,6 +1,6 @@
 # KasaneSearch
 
-A customizable, self-hosted metasearch website with an early-2000s-inspired interface. The frontend is Python/Flask and server-rendered HTML; SearXNG does the search aggregation; SQLite caches responses briefly.
+A customizable, self-hosted metasearch website with a Y2K-inspired interface. The frontend is Python/Flask and server-rendered HTML; SearXNG does the search aggregation; SQLite caches responses briefly.
 
 **Search categories:** Web, Images, Videos, and Audio/Music.  
 **Query syntax:** `"exact phrase" (additional search terms)`  
@@ -10,7 +10,7 @@ A customizable, self-hosted metasearch website with an early-2000s-inspired inte
 > KasaneSearch is a metasearch frontend, not a full-web crawler. It asks the configured SearXNG instance to retrieve results from the engines enabled there. Search coverage and SafeSearch support depend on those engines.
 
 > [!WARNING]
-> KasaneSearch is completely vibe coded and may include inaccuracies.
+> KasaneSearch is completely vibe-coded and may include inaccuracies.
 
 ## Project layout
 
@@ -41,7 +41,7 @@ KasaneSearch/
 - Docker Desktop (Windows/macOS) or Docker Engine + Compose plugin (Linux) for the bundled SearXNG service.
 - An internet connection for the configured external search engines.
 
-The Python app and SearXNG are free/open-source software. There are no paid API keys in the default setup. External search engines may have their own availability, rate limits, or terms of use.
+The Python app and SearXNG are FOSS, so no paid API keys are required. External search engines may have their own availability, rate limits, or terms of use.
 
 ## Quick start: Windows
 
@@ -184,7 +184,7 @@ docker compose down
 docker compose up -d
 ```
 
-KasaneSearch's cache-key version was bumped in this release so previously cached empty web responses will not mask the newly enabled provider.
+KasaneSearch's cache-key version was bumped in this release, so previously cached empty web responses will not mask the newly enabled provider.
 
 The SearXNG JSON format must remain enabled in `searxng/settings.yml` under `search.formats`.
 
@@ -232,3 +232,4 @@ python -m unittest discover -s tests -v
 - [SearXNG Docker installation](https://docs.searxng.org/admin/installation-docker.html)
 - [SearXNG settings](https://docs.searxng.org/admin/settings/settings.html)
 - [Flask installation and requirements](https://flask.palletsprojects.com/en/stable/installation/)
+- [Welcome to the Internet (Kasane Teto ver.) - apet](https://www.youtube.com/watch?v=LiNYOmT-Kcw)
