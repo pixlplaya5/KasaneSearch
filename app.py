@@ -12,7 +12,9 @@ try:
 except ImportError:
     pass
 
-from flask import Flask, abort, redirect, render_template, request, session, url_for
+from flask import (
+    Flask, abort, redirect, render_template, request, send_from_directory, session, url_for,
+)
 
 from config import BASE_DIR, load_settings, save_settings
 from database import SearchCache
@@ -75,6 +77,11 @@ def home():
         "home.html", settings=settings, category="web",
         safesearch=settings["default_safesearch"], raw_query=""
     )
+
+
+@app.route("/favicon.ico")
+def favicon():
+    return send_from_directory("static", "favicon.ico")
 
 
 @app.route("/search", methods=["GET"])
@@ -233,6 +240,7 @@ def about():
 @app.route("/health")
 def health():
     return {"status": "ok", "application": "KasaneSearch", "upSince": upSince}
+
 
 
 if __name__ == "__main__":

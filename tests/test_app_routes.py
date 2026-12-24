@@ -11,6 +11,14 @@ class SearchDispatchRouteTests(unittest.TestCase):
         app.config.update(TESTING=True)
         self.client = app.test_client()
 
+    def test_favicon_is_served_from_static_directory(self):
+        response = self.client.get("/favicon.ico")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.mimetype, "image/x-icon")
+        self.assertEqual(response.data[:4], b"\x00\x00\x01\x00")
+        response.close()
+
     def test_each_category_redirects_to_its_registered_route(self):
         expected_paths = {
             "web": "/web",
